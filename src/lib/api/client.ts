@@ -61,7 +61,7 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
           ...(auth !== false && s ? { Authorization: `Bearer ${s.accessToken}` } : {}),
           ...(rest.headers as Record<string, string> | undefined),
         },
-        body: json !== undefined ? JSON.stringify(json) : rest.body,
+        body: json !== undefined ? JSON.stringify(json) : (rest.body ?? null),
       });
     } catch {
       throw new ApiError(0, "network_error", "Network error");
