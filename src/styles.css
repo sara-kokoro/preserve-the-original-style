@@ -13,7 +13,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * JessiKAds Design System v2
+ * AdsKinz Design System
  * Palette: noir profond, bleu Telegram, magenta doux, ivoire.
  */
 
@@ -213,3 +213,18 @@
   50% { box-shadow: 0 0 0 12px oklch(0.66 0.16 240 / 0); }
 }
 .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility card-glass {
+  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

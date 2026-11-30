@@ -26,7 +26,7 @@ export const api = {
     verifyEmail: (b: { email: string; code: string }) =>
       m("auth") ? mocks.verifyEmail(b) : apiFetch<AuthTokens>("/auth/verify-email", { method: "POST", json: b, auth: false }),
     resendCode: (b: { email: string }) =>
-      m("auth") ? mocks.resendCode() : apiFetch<unknown>("/auth/resend-code", { method: "POST", json: b, auth: false }),
+      m("auth") ? mocks.resendCode() : apiFetch<unknown>("/auth/resend-verification", { method: "POST", json: b, auth: false }),
     login: (b: { email: string; password: string }) =>
       m("auth") ? mocks.login(b) : apiFetch<AuthTokens>("/auth/login", { method: "POST", json: b, auth: false }),
     telegram: (b: Record<string, string | number>) =>
@@ -44,58 +44,58 @@ export const api = {
     get: () => (m("wallet") ? mocks.wallet() : apiFetch<Wallet>("/wallet")),
     ledger: () => (m("wallet") ? mocks.ledger() : apiFetch<LedgerEntry[]>("/wallet/ledger")),
     deposits: () => (m("wallet") ? mocks.deposits() : apiFetch<Deposit[]>("/billing/deposits")),
-    withdrawals: () => (m("wallet") ? mocks.withdrawals() : apiFetch<Withdrawal[]>("/billing/withdrawals")),
+    withdrawals: () => (m("wallet") ? mocks.withdrawals() : apiFetch<Withdrawal[]>("/wallet/withdrawals")),
     depositAddress: (network: string) =>
-      m("wallet") ? mocks.depositAddress(network) : apiFetch<DepositAddress>(`/billing/crypto/address?network=${network}`),
+      m("wallet") ? mocks.depositAddress(network) : apiFetch<DepositAddress>(`/billing/deposit-address?network=${network}`),
     mobileMoneyDeposit: (b: { amount_fcfa: number; country: string; phone: string }) =>
       m("mobilemoney") ? mocks.mobileMoneyDeposit(b) : apiFetch<Deposit>("/billing/mobile-money/deposit", { method: "POST", json: b }),
     exchangeQuote: (usd: number) =>
-      m("exchange") ? mocks.exchangeQuote(usd) : apiFetch<ExchangeQuote>(`/billing/exchange/quote?amount_usd=${usd}`),
+      m("exchange") ? mocks.exchangeQuote(usd) : apiFetch<ExchangeQuote>(`/billing/mobile-money/quote?amount_usd=${usd}`),
     withdraw: (b: { method: "mobile_money" | "usdt"; amount: number; destination: string; network?: string }) =>
-      m("wallet") ? mocks.withdraw(b) : apiFetch<Withdrawal>("/billing/withdrawals", { method: "POST", json: b }),
+      m("wallet") ? mocks.withdraw(b) : apiFetch<Withdrawal>("/wallet/withdrawals", { method: "POST", json: b }),
   },
   campaigns: {
-    list: () => (m("campaigns") ? mocks.campaigns() : apiFetch<Campaign[]>("/campaigns")),
-    get: (id: string) => (m("campaigns") ? mocks.campaign(id) : apiFetch<Campaign>(`/campaigns/${id}`)),
+    list: () => (m("campaigns") ? mocks.campaigns() : apiFetch<Campaign[]>("/advertiser/campaigns")),
+    get: (id: string) => (m("campaigns") ? mocks.campaign(id) : apiFetch<Campaign>(`/advertiser/campaigns/${id}`)),
     create: (b: Parameters<typeof mocks.createCampaign>[0]) =>
-      m("campaigns") ? mocks.createCampaign(b) : apiFetch<Campaign>("/campaigns", { method: "POST", json: b }),
+      m("campaigns") ? mocks.createCampaign(b) : apiFetch<Campaign>("/advertiser/campaigns", { method: "POST", json: b }),
     fund: (id: string, amount: number) =>
-      m("campaigns") ? mocks.fundCampaign(id, amount) : apiFetch<Campaign>(`/campaigns/${id}/fund`, { method: "POST", json: { amount } }),
+      m("campaigns") ? mocks.fundCampaign(id, amount) : apiFetch<Campaign>(`/advertiser/campaigns/${id}/fund`, { method: "POST", json: { amount } }),
     setStatus: (id: string, status: Campaign["status"]) =>
-      m("campaigns") ? mocks.setCampaignStatus(id, status) : apiFetch<Campaign>(`/campaigns/${id}/status`, { method: "POST", json: { status } }),
+      m("campaigns") ? mocks.setCampaignStatus(id, status) : apiFetch<Campaign>(`/advertiser/campaigns/${id}/status`, { method: "POST", json: { status } }),
     addCreative: (id: string, b: { text: string; buttonLabel: string; imageUrl: string | null }) =>
-      m("campaigns") ? mocks.addCreative(id, b) : apiFetch<Creative>(`/campaigns/${id}/creatives`, { method: "POST", json: b }),
+      m("campaigns") ? mocks.addCreative(id, b) : apiFetch<Creative>(`/advertiser/campaigns/${id}/creatives`, { method: "POST", json: b }),
     updateCreative: (id: string, kid: string, b: { active: boolean }) =>
-      m("campaigns") ? mocks.updateCreative(id, kid, b) : apiFetch<Creative>(`/campaigns/${id}/creatives/${kid}`, { method: "PATCH", json: b }),
+      m("campaigns") ? mocks.updateCreative(id, kid, b) : apiFetch<Creative>(`/advertiser/campaigns/${id}/creatives/${kid}`, { method: "PATCH", json: b }),
     deleteCreative: (id: string, kid: string) =>
-      m("campaigns") ? mocks.deleteCreative(id, kid) : apiFetch<unknown>(`/campaigns/${id}/creatives/${kid}`, { method: "DELETE" }),
+      m("campaigns") ? mocks.deleteCreative(id, kid) : apiFetch<unknown>(`/advertiser/campaigns/${id}/creatives/${kid}`, { method: "DELETE" }),
     generateText: (b: { prompt: string }) =>
-      m("campaigns") ? mocks.generateText(b) : apiFetch<{ text: string }>("/campaigns/ai/generate", { method: "POST", json: b }),
+      m("campaigns") ? mocks.generateText(b) : apiFetch<{ text: string }>("/advertiser/creatives/generate", { method: "POST", json: b }),
     stats: () => (m("campaigns") ? mocks.advertiserStats() : apiFetch<Stats>("/advertiser/stats")),
   },
   channels: {
-    list: () => (m("channels") ? mocks.channels() : apiFetch<Channel[]>("/channels")),
-    get: (id: string) => (m("channels") ? mocks.channel(id) : apiFetch<Channel>(`/channels/${id}`)),
-    stats: (id: string) => (m("channels") ? mocks.channelStats(id) : apiFetch<ChannelStats>(`/channels/${id}/stats`)),
+    list: () => (m("channels") ? mocks.channels() : apiFetch<Channel[]>("/publisher/channels")),
+    get: (id: string) => (m("channels") ? mocks.channel(id) : apiFetch<Channel>(`/publisher/channels/${id}`)),
+    stats: (id: string) => (m("channels") ? mocks.channelStats(id) : apiFetch<ChannelStats>(`/publisher/channels/${id}/stats`)),
     create: (b: { publicLink: string; title: string; language: string; category: string; adsPerDay: number }) =>
-      m("channels") ? mocks.createChannel(b) : apiFetch<Channel>("/channels", { method: "POST", json: b }),
-    start: (id: string) => (m("channels") ? mocks.startChannel(id) : apiFetch<Channel>(`/channels/${id}/start`, { method: "POST" })),
+      m("channels") ? mocks.createChannel(b) : apiFetch<Channel>("/publisher/channels", { method: "POST", json: b }),
+    start: (id: string) => (m("channels") ? mocks.startChannel(id) : apiFetch<Channel>(`/publisher/channels/${id}/start`, { method: "POST" })),
     setPaused: (id: string, paused: boolean) =>
-      m("channels") ? mocks.setChannelPaused(id, paused) : apiFetch<Channel>(`/channels/${id}/${paused ? "pause" : "resume"}`, { method: "POST" }),
+      m("channels") ? mocks.setChannelPaused(id, paused) : apiFetch<Channel>(`/publisher/channels/${id}/${paused ? "suspend" : "resume"}`, { method: "POST" }),
     update: (id: string, b: { adsPerDay: number }) =>
-      m("channels") ? mocks.updateChannel(id, b) : apiFetch<Channel>(`/channels/${id}`, { method: "PATCH", json: b }),
+      m("channels") ? mocks.updateChannel(id, b) : apiFetch<Channel>(`/publisher/channels/${id}`, { method: "PATCH", json: b }),
     publisherStats: () => (m("channels") ? mocks.publisherStats() : apiFetch<Stats>("/publisher/stats")),
   },
   miniapps: {
-    list: () => (m("miniapps") ? mocks.miniapps() : apiFetch<MiniApp[]>("/miniapps")),
-    get: (id: string) => (m("miniapps") ? mocks.miniapp(id) : apiFetch<MiniApp>(`/miniapps/${id}`)),
+    list: () => (m("miniapps") ? mocks.miniapps() : apiFetch<MiniApp[]>("/publisher/mini-apps")),
+    get: (id: string) => (m("miniapps") ? mocks.miniapp(id) : apiFetch<MiniApp>(`/publisher/mini-apps/${id}`)),
     create: (b: { name: string; url: string }) =>
-      m("miniapps") ? mocks.createMiniapp(b) : apiFetch<MiniApp>("/miniapps", { method: "POST", json: b }),
+      m("miniapps") ? mocks.createMiniapp(b) : apiFetch<MiniApp>("/publisher/mini-apps", { method: "POST", json: b }),
   },
   account: {
     notifications: () => (m("account") ? mocks.notifications() : apiFetch<Notification[]>("/notifications")),
     markRead: () => (m("account") ? mocks.markNotificationsRead() : apiFetch<unknown>("/notifications/read", { method: "POST" })),
-    referrals: () => (m("referrals") ? mocks.referrals() : apiFetch<Referrals>("/referrals")),
-    buyPremium: () => (m("billing") ? mocks.buyPremium() : apiFetch<unknown>("/billing/premium", { method: "POST" })),
+    referrals: () => (m("referrals") ? mocks.referrals() : apiFetch<Referrals>("/advertiser/referrals")),
+    buyPremium: () => (m("billing") ? mocks.buyPremium() : apiFetch<unknown>("/advertiser/premium/subscribe", { method: "POST" })),
   },
 };

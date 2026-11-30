@@ -149,9 +149,11 @@ export const mocks = {
   telegram: (b: Record<string, string | number>) =>
     delay(() => {
       const d = load();
+      const role = b["role"] === "advertiser" || b["role"] === "publisher" ? (b["role"] as Mode) : null;
       const isNew = !d.user;
-      d.user ??= newUser({ telegramUsername: String(b["username"] ?? "djame"), displayName: String(b["first_name"] ?? "Djame") });
-      return tokens(isNew ? null : d.user.activeMode, isNew);
+      if (isNew && !role) throw new ApiError(409, "role_required", "Role required");
+      d.user ??= newUser({ telegramUsername: String(b["username"] ?? "djame"), displayName: String(b["first_name"] ?? "Djame"), activeMode: role ?? "advertiser" });
+      return tokens(d.user.activeMode, isNew);
     }),
   me: () => delay(() => requireUser(load())),
   updateMe: (b: { display_name?: string; active_mode?: Mode }) =>

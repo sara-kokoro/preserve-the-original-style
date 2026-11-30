@@ -29,3 +29,11 @@ export function sanitizeTelegramHtml(input: string): string {
   out.push(escape(input.slice(last)));
   return out.join("").replace(/\n/g, "<br>");
 }
+
+export const sanitizeAdHtml = sanitizeTelegramHtml;
+export function adHtmlToPlainText(input: string): string {
+  return input
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/?[a-zA-Z-]+[^>]*>/g, "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+}
