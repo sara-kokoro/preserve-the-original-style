@@ -21,7 +21,7 @@ export function TopBar({ onSwitch }: { onSwitch: () => void }) {
   return (
     <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
-        <Link to="/app/profil" className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl gradient-brand ring-2 ring-surface">
+        <Link to={"/app/profil" as string} className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl gradient-brand ring-2 ring-surface">
           {user?.avatarUrl ? (
             <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" />
           ) : (
@@ -40,12 +40,12 @@ export function TopBar({ onSwitch }: { onSwitch: () => void }) {
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <div className="flex h-10 items-center rounded-xl bg-surface pl-3">
-          <Link to="/app/wallet" className="num text-[13px] font-bold">{hidden ? "$•••" : fmtUsd(wallet.data?.total)}</Link>
+          <Link to={"/app/wallet" as string} className="num text-[13px] font-bold">{hidden ? "$•••" : fmtUsd(wallet.data?.total)}</Link>
           <button onClick={toggle} aria-label={hidden ? "Afficher le solde" : "Masquer le solde"} className="flex h-10 w-9 items-center justify-center text-subtle">
             {hidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
-        <Link to="/app/notifications" aria-label="Notifications" className="pressable relative flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-muted-foreground">
+        <Link to={"/app/notifications" as string} aria-label="Notifications" className="pressable relative flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-muted-foreground">
           <Bell className="h-[18px] w-[18px]" />
           {alerts.length > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-magenta px-1 text-[10px] font-bold text-magenta-foreground">{alerts.length}</span>

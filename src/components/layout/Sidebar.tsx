@@ -13,7 +13,7 @@ export function Sidebar({ onWrongMode }: { onWrongMode: (m: Mode, to: string) =>
   const items = [...NAV, { to: "/app/aide", key: "nav.help", icon: LifeBuoy }];
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-border bg-surface/60 p-4 lg:flex">
-      <Link to="/app" className="mb-8 px-2"><Logo /></Link>
+      <Link to={"/app" as string} className="mb-8 px-2"><Logo /></Link>
       <ul className="flex flex-col gap-1">
         {items.map(({ to, key, icon: Icon, ...rest }) => {
           const mode = "mode" in rest ? rest.mode : undefined;
