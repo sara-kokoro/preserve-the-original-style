@@ -75,7 +75,7 @@ function Body({ c }: { c: Campaign }) {
             <div className={`${card} space-y-2`}>
               <textarea className={`${inputCls} h-24 py-2`} placeholder="Texte d'une nouvelle annonce" value={text} onChange={(e) => setText(e.target.value)} />
               <select className={inputCls} value={btn} onChange={(e) => setBtn(e.target.value)}>{BUTTON_LABELS.map((b) => <option key={b}>{b}</option>)}</select>
-              <button className={btnPrimary} disabled={!text.trim() || add.isPending} onClick={() => add.mutate()}>Ajouter l'annonce</button>
+              <button className={btnPrimary} disabled={!text.trim() || add.isPending} onClick={() => add.mutate(undefined)}>Ajouter l'annonce</button>
             </div>
           )}
         </div>

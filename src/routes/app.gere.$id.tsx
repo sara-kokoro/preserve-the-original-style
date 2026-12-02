@@ -57,7 +57,7 @@ function Body({ c }: { c: Channel }) {
           <div className="flex gap-2">{Array.from({ length: LIMITS.maxAdsPerDay }, (_, i) => i + 1).map((n) => (
             <button key={n} onClick={() => upd.mutate(n)} className={n === c.adsPerDay ? btnPrimary : btnGhost}>{n}/jour</button>
           ))}</div>
-          {c.status === "approved_not_started" && <button className={`${btnPrimary} w-full`} onClick={() => start.mutate()}>Démarrer la diffusion</button>}
+          {c.status === "approved_not_started" && <button className={`${btnPrimary} w-full`} onClick={() => start.mutate(undefined)}>Démarrer la diffusion</button>}
           {c.status === "active" && <button className={`${btnGhost} w-full`} onClick={() => pause.mutate(true)}>Mettre en pause</button>}
           {c.status === "paused" && <button className={`${btnPrimary} w-full`} onClick={() => pause.mutate(false)}>Reprendre</button>}
         </div>
