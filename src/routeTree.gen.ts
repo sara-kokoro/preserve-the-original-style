@@ -14,9 +14,24 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as ChooseRoleRouteImport } from './routes/choose-role'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAideRouteImport } from './routes/app.aide'
+import { Route as AppMiniappsRouteImport } from './routes/app.miniapps'
+import { Route as AppNotificationsRouteImport } from './routes/app.notifications'
+import { Route as AppProfilRouteImport } from './routes/app.profil'
 import { Route as DocsSdkRouteImport } from './routes/docs.sdk'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
+import { Route as AppCampagneIndexRouteImport } from './routes/app.campagne.index'
+import { Route as AppCampagneIdRouteImport } from './routes/app.campagne.$id'
+import { Route as AppCampagneNouvelleRouteImport } from './routes/app.campagne.nouvelle'
+import { Route as AppGereIndexRouteImport } from './routes/app.gere.index'
+import { Route as AppGereIdRouteImport } from './routes/app.gere.$id'
+import { Route as AppGereAjouterRouteImport } from './routes/app.gere.ajouter'
+import { Route as AppWalletIndexRouteImport } from './routes/app.wallet.index'
+import { Route as AppWalletHistoriqueRouteImport } from './routes/app.wallet.historique'
+import { Route as AppWalletRechargerRouteImport } from './routes/app.wallet.recharger'
+import { Route as AppWalletRetirerRouteImport } from './routes/app.wallet.retirer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +58,31 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAideRoute = AppAideRouteImport.update({
+  id: '/aide',
+  path: '/aide',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMiniappsRoute = AppMiniappsRouteImport.update({
+  id: '/miniapps',
+  path: '/miniapps',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNotificationsRoute = AppNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfilRoute = AppProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AppRoute,
+} as any)
 const DocsSdkRoute = DocsSdkRouteImport.update({
   id: '/docs/sdk',
   path: '/docs/sdk',
@@ -58,37 +98,131 @@ const LegalTermsRoute = LegalTermsRouteImport.update({
   path: '/legal/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppCampagneIndexRoute = AppCampagneIndexRouteImport.update({
+  id: '/campagne/',
+  path: '/campagne/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCampagneIdRoute = AppCampagneIdRouteImport.update({
+  id: '/campagne/$id',
+  path: '/campagne/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCampagneNouvelleRoute = AppCampagneNouvelleRouteImport.update({
+  id: '/campagne/nouvelle',
+  path: '/campagne/nouvelle',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGereIndexRoute = AppGereIndexRouteImport.update({
+  id: '/gere/',
+  path: '/gere/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGereIdRoute = AppGereIdRouteImport.update({
+  id: '/gere/$id',
+  path: '/gere/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGereAjouterRoute = AppGereAjouterRouteImport.update({
+  id: '/gere/ajouter',
+  path: '/gere/ajouter',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWalletIndexRoute = AppWalletIndexRouteImport.update({
+  id: '/wallet/',
+  path: '/wallet/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWalletHistoriqueRoute = AppWalletHistoriqueRouteImport.update({
+  id: '/wallet/historique',
+  path: '/wallet/historique',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWalletRechargerRoute = AppWalletRechargerRouteImport.update({
+  id: '/wallet/recharger',
+  path: '/wallet/recharger',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWalletRetirerRoute = AppWalletRetirerRouteImport.update({
+  id: '/wallet/retirer',
+  path: '/wallet/retirer',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
+  '/app': typeof AppRouteWithChildren
   '/choose-role': typeof ChooseRoleRoute
   '/login': typeof LoginRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/app/aide': typeof AppAideRoute
+  '/app/miniapps': typeof AppMiniappsRoute
+  '/app/notifications': typeof AppNotificationsRoute
+  '/app/profil': typeof AppProfilRoute
   '/docs/sdk': typeof DocsSdkRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/app/': typeof AppIndexRoute
+  '/app/campagne/$id': typeof AppCampagneIdRoute
+  '/app/campagne/nouvelle': typeof AppCampagneNouvelleRoute
+  '/app/gere/$id': typeof AppGereIdRoute
+  '/app/gere/ajouter': typeof AppGereAjouterRoute
+  '/app/wallet/historique': typeof AppWalletHistoriqueRoute
+  '/app/wallet/recharger': typeof AppWalletRechargerRoute
+  '/app/wallet/retirer': typeof AppWalletRetirerRoute
+  '/app/campagne/': typeof AppCampagneIndexRoute
+  '/app/gere/': typeof AppGereIndexRoute
+  '/app/wallet/': typeof AppWalletIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
   '/choose-role': typeof ChooseRoleRoute
   '/login': typeof LoginRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/app/aide': typeof AppAideRoute
+  '/app/miniapps': typeof AppMiniappsRoute
+  '/app/notifications': typeof AppNotificationsRoute
+  '/app/profil': typeof AppProfilRoute
   '/docs/sdk': typeof DocsSdkRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/app': typeof AppIndexRoute
+  '/app/campagne/$id': typeof AppCampagneIdRoute
+  '/app/campagne/nouvelle': typeof AppCampagneNouvelleRoute
+  '/app/gere/$id': typeof AppGereIdRoute
+  '/app/gere/ajouter': typeof AppGereAjouterRoute
+  '/app/wallet/historique': typeof AppWalletHistoriqueRoute
+  '/app/wallet/recharger': typeof AppWalletRechargerRoute
+  '/app/wallet/retirer': typeof AppWalletRetirerRoute
+  '/app/campagne': typeof AppCampagneIndexRoute
+  '/app/gere': typeof AppGereIndexRoute
+  '/app/wallet': typeof AppWalletIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/app': typeof AppRoute
+  '/app': typeof AppRouteWithChildren
   '/choose-role': typeof ChooseRoleRoute
   '/login': typeof LoginRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/app/aide': typeof AppAideRoute
+  '/app/miniapps': typeof AppMiniappsRoute
+  '/app/notifications': typeof AppNotificationsRoute
+  '/app/profil': typeof AppProfilRoute
   '/docs/sdk': typeof DocsSdkRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/app/': typeof AppIndexRoute
+  '/app/campagne/$id': typeof AppCampagneIdRoute
+  '/app/campagne/nouvelle': typeof AppCampagneNouvelleRoute
+  '/app/gere/$id': typeof AppGereIdRoute
+  '/app/gere/ajouter': typeof AppGereAjouterRoute
+  '/app/wallet/historique': typeof AppWalletHistoriqueRoute
+  '/app/wallet/recharger': typeof AppWalletRechargerRoute
+  '/app/wallet/retirer': typeof AppWalletRetirerRoute
+  '/app/campagne/': typeof AppCampagneIndexRoute
+  '/app/gere/': typeof AppGereIndexRoute
+  '/app/wallet/': typeof AppWalletIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,19 +232,48 @@ export interface FileRouteTypes {
     | '/choose-role'
     | '/login'
     | '/verify-email'
+    | '/app/aide'
+    | '/app/miniapps'
+    | '/app/notifications'
+    | '/app/profil'
     | '/docs/sdk'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/app/'
+    | '/app/campagne/$id'
+    | '/app/campagne/nouvelle'
+    | '/app/gere/$id'
+    | '/app/gere/ajouter'
+    | '/app/wallet/historique'
+    | '/app/wallet/recharger'
+    | '/app/wallet/retirer'
+    | '/app/campagne/'
+    | '/app/gere/'
+    | '/app/wallet/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/app'
     | '/choose-role'
     | '/login'
     | '/verify-email'
+    | '/app/aide'
+    | '/app/miniapps'
+    | '/app/notifications'
+    | '/app/profil'
     | '/docs/sdk'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/app'
+    | '/app/campagne/$id'
+    | '/app/campagne/nouvelle'
+    | '/app/gere/$id'
+    | '/app/gere/ajouter'
+    | '/app/wallet/historique'
+    | '/app/wallet/recharger'
+    | '/app/wallet/retirer'
+    | '/app/campagne'
+    | '/app/gere'
+    | '/app/wallet'
   id:
     | '__root__'
     | '/'
@@ -118,14 +281,29 @@ export interface FileRouteTypes {
     | '/choose-role'
     | '/login'
     | '/verify-email'
+    | '/app/aide'
+    | '/app/miniapps'
+    | '/app/notifications'
+    | '/app/profil'
     | '/docs/sdk'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/app/'
+    | '/app/campagne/$id'
+    | '/app/campagne/nouvelle'
+    | '/app/gere/$id'
+    | '/app/gere/ajouter'
+    | '/app/wallet/historique'
+    | '/app/wallet/recharger'
+    | '/app/wallet/retirer'
+    | '/app/campagne/'
+    | '/app/gere/'
+    | '/app/wallet/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AppRoute: typeof AppRoute
+  AppRoute: typeof AppRouteWithChildren
   ChooseRoleRoute: typeof ChooseRoleRoute
   LoginRoute: typeof LoginRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
@@ -171,6 +349,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/aide': {
+      id: '/app/aide'
+      path: '/aide'
+      fullPath: '/app/aide'
+      preLoaderRoute: typeof AppAideRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/miniapps': {
+      id: '/app/miniapps'
+      path: '/miniapps'
+      fullPath: '/app/miniapps'
+      preLoaderRoute: typeof AppMiniappsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/notifications': {
+      id: '/app/notifications'
+      path: '/notifications'
+      fullPath: '/app/notifications'
+      preLoaderRoute: typeof AppNotificationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/profil': {
+      id: '/app/profil'
+      path: '/profil'
+      fullPath: '/app/profil'
+      preLoaderRoute: typeof AppProfilRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/docs/sdk': {
       id: '/docs/sdk'
       path: '/docs/sdk'
@@ -192,12 +405,120 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/campagne/': {
+      id: '/app/campagne/'
+      path: '/campagne'
+      fullPath: '/app/campagne/'
+      preLoaderRoute: typeof AppCampagneIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/campagne/$id': {
+      id: '/app/campagne/$id'
+      path: '/campagne/$id'
+      fullPath: '/app/campagne/$id'
+      preLoaderRoute: typeof AppCampagneIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/campagne/nouvelle': {
+      id: '/app/campagne/nouvelle'
+      path: '/campagne/nouvelle'
+      fullPath: '/app/campagne/nouvelle'
+      preLoaderRoute: typeof AppCampagneNouvelleRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/gere/': {
+      id: '/app/gere/'
+      path: '/gere'
+      fullPath: '/app/gere/'
+      preLoaderRoute: typeof AppGereIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/gere/$id': {
+      id: '/app/gere/$id'
+      path: '/gere/$id'
+      fullPath: '/app/gere/$id'
+      preLoaderRoute: typeof AppGereIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/gere/ajouter': {
+      id: '/app/gere/ajouter'
+      path: '/gere/ajouter'
+      fullPath: '/app/gere/ajouter'
+      preLoaderRoute: typeof AppGereAjouterRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/wallet/': {
+      id: '/app/wallet/'
+      path: '/wallet'
+      fullPath: '/app/wallet/'
+      preLoaderRoute: typeof AppWalletIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/wallet/historique': {
+      id: '/app/wallet/historique'
+      path: '/wallet/historique'
+      fullPath: '/app/wallet/historique'
+      preLoaderRoute: typeof AppWalletHistoriqueRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/wallet/recharger': {
+      id: '/app/wallet/recharger'
+      path: '/wallet/recharger'
+      fullPath: '/app/wallet/recharger'
+      preLoaderRoute: typeof AppWalletRechargerRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/wallet/retirer': {
+      id: '/app/wallet/retirer'
+      path: '/wallet/retirer'
+      fullPath: '/app/wallet/retirer'
+      preLoaderRoute: typeof AppWalletRetirerRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAideRoute: typeof AppAideRoute
+  AppMiniappsRoute: typeof AppMiniappsRoute
+  AppNotificationsRoute: typeof AppNotificationsRoute
+  AppProfilRoute: typeof AppProfilRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppCampagneIdRoute: typeof AppCampagneIdRoute
+  AppCampagneNouvelleRoute: typeof AppCampagneNouvelleRoute
+  AppGereIdRoute: typeof AppGereIdRoute
+  AppGereAjouterRoute: typeof AppGereAjouterRoute
+  AppWalletHistoriqueRoute: typeof AppWalletHistoriqueRoute
+  AppWalletRechargerRoute: typeof AppWalletRechargerRoute
+  AppWalletRetirerRoute: typeof AppWalletRetirerRoute
+  AppCampagneIndexRoute: typeof AppCampagneIndexRoute
+  AppGereIndexRoute: typeof AppGereIndexRoute
+  AppWalletIndexRoute: typeof AppWalletIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAideRoute: AppAideRoute,
+  AppMiniappsRoute: AppMiniappsRoute,
+  AppNotificationsRoute: AppNotificationsRoute,
+  AppProfilRoute: AppProfilRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppCampagneIdRoute: AppCampagneIdRoute,
+  AppCampagneNouvelleRoute: AppCampagneNouvelleRoute,
+  AppGereIdRoute: AppGereIdRoute,
+  AppGereAjouterRoute: AppGereAjouterRoute,
+  AppWalletHistoriqueRoute: AppWalletHistoriqueRoute,
+  AppWalletRechargerRoute: AppWalletRechargerRoute,
+  AppWalletRetirerRoute: AppWalletRetirerRoute,
+  AppCampagneIndexRoute: AppCampagneIndexRoute,
+  AppGereIndexRoute: AppGereIndexRoute,
+  AppWalletIndexRoute: AppWalletIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AppRoute: AppRoute,
+  AppRoute: AppRouteWithChildren,
   ChooseRoleRoute: ChooseRoleRoute,
   LoginRoute: LoginRoute,
   VerifyEmailRoute: VerifyEmailRoute,
