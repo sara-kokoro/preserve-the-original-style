@@ -11,8 +11,9 @@ const listeners = new Set<() => void>();
 export function initLang() {
   if (typeof window === "undefined") return;
   const saved = window.localStorage.getItem(KEY);
-  const next: Lang =
-    saved === "en" || saved === "fr" ? saved : navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
+  // Keep the SSR French snapshot stable during hydration. A saved explicit choice
+  // still wins; browser-language auto-detection would change text before hydration.
+  const next: Lang = saved === "en" || saved === "fr" ? saved : "fr";
   if (next !== lang) setLang(next, false);
 }
 export function getLang(): Lang {

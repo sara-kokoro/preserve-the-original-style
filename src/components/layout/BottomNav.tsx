@@ -9,7 +9,7 @@ export function BottomNav({ onWrongMode }: { onWrongMode: (m: Mode, to: string) 
   const { t } = useT();
   const { activeMode } = useAuth();
   return (
-    <nav className="glass safe-bottom fixed inset-x-0 bottom-0 z-40 rounded-t-3xl shadow-2xl shadow-black/50 lg:hidden">
+    <nav className="glass safe-bottom fixed inset-x-0 bottom-0 z-40 rounded-t-3xl shadow-2xl shadow-background/80 lg:hidden">
       <ul className="flex items-stretch justify-around px-2 pt-2 pb-2">
         {NAV.map(({ to, key, icon: Icon, mode }) => {
           const active = isActive(to, pathname);

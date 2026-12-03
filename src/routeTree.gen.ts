@@ -16,7 +16,6 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAideRouteImport } from './routes/app.aide'
-import { Route as AppMiniappsRouteImport } from './routes/app.miniapps'
 import { Route as AppNotificationsRouteImport } from './routes/app.notifications'
 import { Route as AppProfilRouteImport } from './routes/app.profil'
 import { Route as DocsSdkRouteImport } from './routes/docs.sdk'
@@ -26,12 +25,19 @@ import { Route as AppCampagneIndexRouteImport } from './routes/app.campagne.inde
 import { Route as AppCampagneIdRouteImport } from './routes/app.campagne.$id'
 import { Route as AppCampagneNouvelleRouteImport } from './routes/app.campagne.nouvelle'
 import { Route as AppGereIndexRouteImport } from './routes/app.gere.index'
-import { Route as AppGereIdRouteImport } from './routes/app.gere.$id'
-import { Route as AppGereAjouterRouteImport } from './routes/app.gere.ajouter'
+import { Route as AppProfilIndexRouteImport } from './routes/app.profil.index'
+import { Route as AppProfilParametresRouteImport } from './routes/app.profil.parametres'
+import { Route as AppProfilParrainageRouteImport } from './routes/app.profil.parrainage'
+import { Route as AppProfilPremiumRouteImport } from './routes/app.profil.premium'
+import { Route as AppProfilSecuriteRouteImport } from './routes/app.profil.securite'
 import { Route as AppWalletIndexRouteImport } from './routes/app.wallet.index'
 import { Route as AppWalletHistoriqueRouteImport } from './routes/app.wallet.historique'
 import { Route as AppWalletRechargerRouteImport } from './routes/app.wallet.recharger'
 import { Route as AppWalletRetirerRouteImport } from './routes/app.wallet.retirer'
+import { Route as AppGereChaineChannelIdRouteImport } from './routes/app.gere.chaine.$channelId'
+import { Route as AppGereChaineNouvelleRouteImport } from './routes/app.gere.chaine.nouvelle'
+import { Route as AppGereMiniappMiniAppIdRouteImport } from './routes/app.gere.miniapp.$miniAppId'
+import { Route as AppGereMiniappNouvelleRouteImport } from './routes/app.gere.miniapp.nouvelle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,11 +72,6 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppAideRoute = AppAideRouteImport.update({
   id: '/aide',
   path: '/aide',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppMiniappsRoute = AppMiniappsRouteImport.update({
-  id: '/miniapps',
-  path: '/miniapps',
   getParentRoute: () => AppRoute,
 } as any)
 const AppNotificationsRoute = AppNotificationsRouteImport.update({
@@ -118,15 +119,30 @@ const AppGereIndexRoute = AppGereIndexRouteImport.update({
   path: '/gere/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppGereIdRoute = AppGereIdRouteImport.update({
-  id: '/gere/$id',
-  path: '/gere/$id',
-  getParentRoute: () => AppRoute,
+const AppProfilIndexRoute = AppProfilIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppProfilRoute,
 } as any)
-const AppGereAjouterRoute = AppGereAjouterRouteImport.update({
-  id: '/gere/ajouter',
-  path: '/gere/ajouter',
-  getParentRoute: () => AppRoute,
+const AppProfilParametresRoute = AppProfilParametresRouteImport.update({
+  id: '/parametres',
+  path: '/parametres',
+  getParentRoute: () => AppProfilRoute,
+} as any)
+const AppProfilParrainageRoute = AppProfilParrainageRouteImport.update({
+  id: '/parrainage',
+  path: '/parrainage',
+  getParentRoute: () => AppProfilRoute,
+} as any)
+const AppProfilPremiumRoute = AppProfilPremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
+  getParentRoute: () => AppProfilRoute,
+} as any)
+const AppProfilSecuriteRoute = AppProfilSecuriteRouteImport.update({
+  id: '/securite',
+  path: '/securite',
+  getParentRoute: () => AppProfilRoute,
 } as any)
 const AppWalletIndexRoute = AppWalletIndexRouteImport.update({
   id: '/wallet/',
@@ -148,6 +164,26 @@ const AppWalletRetirerRoute = AppWalletRetirerRouteImport.update({
   path: '/wallet/retirer',
   getParentRoute: () => AppRoute,
 } as any)
+const AppGereChaineChannelIdRoute = AppGereChaineChannelIdRouteImport.update({
+  id: '/gere/chaine/$channelId',
+  path: '/gere/chaine/$channelId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGereChaineNouvelleRoute = AppGereChaineNouvelleRouteImport.update({
+  id: '/gere/chaine/nouvelle',
+  path: '/gere/chaine/nouvelle',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGereMiniappMiniAppIdRoute = AppGereMiniappMiniAppIdRouteImport.update({
+  id: '/gere/miniapp/$miniAppId',
+  path: '/gere/miniapp/$miniAppId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGereMiniappNouvelleRoute = AppGereMiniappNouvelleRouteImport.update({
+  id: '/gere/miniapp/nouvelle',
+  path: '/gere/miniapp/nouvelle',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -156,23 +192,29 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/verify-email': typeof VerifyEmailRoute
   '/app/aide': typeof AppAideRoute
-  '/app/miniapps': typeof AppMiniappsRoute
   '/app/notifications': typeof AppNotificationsRoute
-  '/app/profil': typeof AppProfilRoute
+  '/app/profil': typeof AppProfilRouteWithChildren
   '/docs/sdk': typeof DocsSdkRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/app/': typeof AppIndexRoute
   '/app/campagne/$id': typeof AppCampagneIdRoute
   '/app/campagne/nouvelle': typeof AppCampagneNouvelleRoute
-  '/app/gere/$id': typeof AppGereIdRoute
-  '/app/gere/ajouter': typeof AppGereAjouterRoute
+  '/app/profil/parametres': typeof AppProfilParametresRoute
+  '/app/profil/parrainage': typeof AppProfilParrainageRoute
+  '/app/profil/premium': typeof AppProfilPremiumRoute
+  '/app/profil/securite': typeof AppProfilSecuriteRoute
   '/app/wallet/historique': typeof AppWalletHistoriqueRoute
   '/app/wallet/recharger': typeof AppWalletRechargerRoute
   '/app/wallet/retirer': typeof AppWalletRetirerRoute
   '/app/campagne/': typeof AppCampagneIndexRoute
   '/app/gere/': typeof AppGereIndexRoute
+  '/app/profil/': typeof AppProfilIndexRoute
   '/app/wallet/': typeof AppWalletIndexRoute
+  '/app/gere/chaine/$channelId': typeof AppGereChaineChannelIdRoute
+  '/app/gere/chaine/nouvelle': typeof AppGereChaineNouvelleRoute
+  '/app/gere/miniapp/$miniAppId': typeof AppGereMiniappMiniAppIdRoute
+  '/app/gere/miniapp/nouvelle': typeof AppGereMiniappNouvelleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -180,23 +222,28 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/verify-email': typeof VerifyEmailRoute
   '/app/aide': typeof AppAideRoute
-  '/app/miniapps': typeof AppMiniappsRoute
   '/app/notifications': typeof AppNotificationsRoute
-  '/app/profil': typeof AppProfilRoute
   '/docs/sdk': typeof DocsSdkRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/app': typeof AppIndexRoute
   '/app/campagne/$id': typeof AppCampagneIdRoute
   '/app/campagne/nouvelle': typeof AppCampagneNouvelleRoute
-  '/app/gere/$id': typeof AppGereIdRoute
-  '/app/gere/ajouter': typeof AppGereAjouterRoute
+  '/app/profil/parametres': typeof AppProfilParametresRoute
+  '/app/profil/parrainage': typeof AppProfilParrainageRoute
+  '/app/profil/premium': typeof AppProfilPremiumRoute
+  '/app/profil/securite': typeof AppProfilSecuriteRoute
   '/app/wallet/historique': typeof AppWalletHistoriqueRoute
   '/app/wallet/recharger': typeof AppWalletRechargerRoute
   '/app/wallet/retirer': typeof AppWalletRetirerRoute
   '/app/campagne': typeof AppCampagneIndexRoute
   '/app/gere': typeof AppGereIndexRoute
+  '/app/profil': typeof AppProfilIndexRoute
   '/app/wallet': typeof AppWalletIndexRoute
+  '/app/gere/chaine/$channelId': typeof AppGereChaineChannelIdRoute
+  '/app/gere/chaine/nouvelle': typeof AppGereChaineNouvelleRoute
+  '/app/gere/miniapp/$miniAppId': typeof AppGereMiniappMiniAppIdRoute
+  '/app/gere/miniapp/nouvelle': typeof AppGereMiniappNouvelleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -206,23 +253,29 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/verify-email': typeof VerifyEmailRoute
   '/app/aide': typeof AppAideRoute
-  '/app/miniapps': typeof AppMiniappsRoute
   '/app/notifications': typeof AppNotificationsRoute
-  '/app/profil': typeof AppProfilRoute
+  '/app/profil': typeof AppProfilRouteWithChildren
   '/docs/sdk': typeof DocsSdkRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/app/': typeof AppIndexRoute
   '/app/campagne/$id': typeof AppCampagneIdRoute
   '/app/campagne/nouvelle': typeof AppCampagneNouvelleRoute
-  '/app/gere/$id': typeof AppGereIdRoute
-  '/app/gere/ajouter': typeof AppGereAjouterRoute
+  '/app/profil/parametres': typeof AppProfilParametresRoute
+  '/app/profil/parrainage': typeof AppProfilParrainageRoute
+  '/app/profil/premium': typeof AppProfilPremiumRoute
+  '/app/profil/securite': typeof AppProfilSecuriteRoute
   '/app/wallet/historique': typeof AppWalletHistoriqueRoute
   '/app/wallet/recharger': typeof AppWalletRechargerRoute
   '/app/wallet/retirer': typeof AppWalletRetirerRoute
   '/app/campagne/': typeof AppCampagneIndexRoute
   '/app/gere/': typeof AppGereIndexRoute
+  '/app/profil/': typeof AppProfilIndexRoute
   '/app/wallet/': typeof AppWalletIndexRoute
+  '/app/gere/chaine/$channelId': typeof AppGereChaineChannelIdRoute
+  '/app/gere/chaine/nouvelle': typeof AppGereChaineNouvelleRoute
+  '/app/gere/miniapp/$miniAppId': typeof AppGereMiniappMiniAppIdRoute
+  '/app/gere/miniapp/nouvelle': typeof AppGereMiniappNouvelleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -233,7 +286,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/verify-email'
     | '/app/aide'
-    | '/app/miniapps'
     | '/app/notifications'
     | '/app/profil'
     | '/docs/sdk'
@@ -242,14 +294,21 @@ export interface FileRouteTypes {
     | '/app/'
     | '/app/campagne/$id'
     | '/app/campagne/nouvelle'
-    | '/app/gere/$id'
-    | '/app/gere/ajouter'
+    | '/app/profil/parametres'
+    | '/app/profil/parrainage'
+    | '/app/profil/premium'
+    | '/app/profil/securite'
     | '/app/wallet/historique'
     | '/app/wallet/recharger'
     | '/app/wallet/retirer'
     | '/app/campagne/'
     | '/app/gere/'
+    | '/app/profil/'
     | '/app/wallet/'
+    | '/app/gere/chaine/$channelId'
+    | '/app/gere/chaine/nouvelle'
+    | '/app/gere/miniapp/$miniAppId'
+    | '/app/gere/miniapp/nouvelle'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -257,23 +316,28 @@ export interface FileRouteTypes {
     | '/login'
     | '/verify-email'
     | '/app/aide'
-    | '/app/miniapps'
     | '/app/notifications'
-    | '/app/profil'
     | '/docs/sdk'
     | '/legal/privacy'
     | '/legal/terms'
     | '/app'
     | '/app/campagne/$id'
     | '/app/campagne/nouvelle'
-    | '/app/gere/$id'
-    | '/app/gere/ajouter'
+    | '/app/profil/parametres'
+    | '/app/profil/parrainage'
+    | '/app/profil/premium'
+    | '/app/profil/securite'
     | '/app/wallet/historique'
     | '/app/wallet/recharger'
     | '/app/wallet/retirer'
     | '/app/campagne'
     | '/app/gere'
+    | '/app/profil'
     | '/app/wallet'
+    | '/app/gere/chaine/$channelId'
+    | '/app/gere/chaine/nouvelle'
+    | '/app/gere/miniapp/$miniAppId'
+    | '/app/gere/miniapp/nouvelle'
   id:
     | '__root__'
     | '/'
@@ -282,7 +346,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/verify-email'
     | '/app/aide'
-    | '/app/miniapps'
     | '/app/notifications'
     | '/app/profil'
     | '/docs/sdk'
@@ -291,14 +354,21 @@ export interface FileRouteTypes {
     | '/app/'
     | '/app/campagne/$id'
     | '/app/campagne/nouvelle'
-    | '/app/gere/$id'
-    | '/app/gere/ajouter'
+    | '/app/profil/parametres'
+    | '/app/profil/parrainage'
+    | '/app/profil/premium'
+    | '/app/profil/securite'
     | '/app/wallet/historique'
     | '/app/wallet/recharger'
     | '/app/wallet/retirer'
     | '/app/campagne/'
     | '/app/gere/'
+    | '/app/profil/'
     | '/app/wallet/'
+    | '/app/gere/chaine/$channelId'
+    | '/app/gere/chaine/nouvelle'
+    | '/app/gere/miniapp/$miniAppId'
+    | '/app/gere/miniapp/nouvelle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -361,13 +431,6 @@ declare module '@tanstack/react-router' {
       path: '/aide'
       fullPath: '/app/aide'
       preLoaderRoute: typeof AppAideRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/miniapps': {
-      id: '/app/miniapps'
-      path: '/miniapps'
-      fullPath: '/app/miniapps'
-      preLoaderRoute: typeof AppMiniappsRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/notifications': {
@@ -433,19 +496,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGereIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/gere/$id': {
-      id: '/app/gere/$id'
-      path: '/gere/$id'
-      fullPath: '/app/gere/$id'
-      preLoaderRoute: typeof AppGereIdRouteImport
-      parentRoute: typeof AppRoute
+    '/app/profil/': {
+      id: '/app/profil/'
+      path: '/'
+      fullPath: '/app/profil/'
+      preLoaderRoute: typeof AppProfilIndexRouteImport
+      parentRoute: typeof AppProfilRoute
     }
-    '/app/gere/ajouter': {
-      id: '/app/gere/ajouter'
-      path: '/gere/ajouter'
-      fullPath: '/app/gere/ajouter'
-      preLoaderRoute: typeof AppGereAjouterRouteImport
-      parentRoute: typeof AppRoute
+    '/app/profil/parametres': {
+      id: '/app/profil/parametres'
+      path: '/parametres'
+      fullPath: '/app/profil/parametres'
+      preLoaderRoute: typeof AppProfilParametresRouteImport
+      parentRoute: typeof AppProfilRoute
+    }
+    '/app/profil/parrainage': {
+      id: '/app/profil/parrainage'
+      path: '/parrainage'
+      fullPath: '/app/profil/parrainage'
+      preLoaderRoute: typeof AppProfilParrainageRouteImport
+      parentRoute: typeof AppProfilRoute
+    }
+    '/app/profil/premium': {
+      id: '/app/profil/premium'
+      path: '/premium'
+      fullPath: '/app/profil/premium'
+      preLoaderRoute: typeof AppProfilPremiumRouteImport
+      parentRoute: typeof AppProfilRoute
+    }
+    '/app/profil/securite': {
+      id: '/app/profil/securite'
+      path: '/securite'
+      fullPath: '/app/profil/securite'
+      preLoaderRoute: typeof AppProfilSecuriteRouteImport
+      parentRoute: typeof AppProfilRoute
     }
     '/app/wallet/': {
       id: '/app/wallet/'
@@ -475,43 +559,93 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWalletRetirerRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/gere/chaine/$channelId': {
+      id: '/app/gere/chaine/$channelId'
+      path: '/gere/chaine/$channelId'
+      fullPath: '/app/gere/chaine/$channelId'
+      preLoaderRoute: typeof AppGereChaineChannelIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/gere/chaine/nouvelle': {
+      id: '/app/gere/chaine/nouvelle'
+      path: '/gere/chaine/nouvelle'
+      fullPath: '/app/gere/chaine/nouvelle'
+      preLoaderRoute: typeof AppGereChaineNouvelleRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/gere/miniapp/$miniAppId': {
+      id: '/app/gere/miniapp/$miniAppId'
+      path: '/gere/miniapp/$miniAppId'
+      fullPath: '/app/gere/miniapp/$miniAppId'
+      preLoaderRoute: typeof AppGereMiniappMiniAppIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/gere/miniapp/nouvelle': {
+      id: '/app/gere/miniapp/nouvelle'
+      path: '/gere/miniapp/nouvelle'
+      fullPath: '/app/gere/miniapp/nouvelle'
+      preLoaderRoute: typeof AppGereMiniappNouvelleRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppProfilRouteChildren {
+  AppProfilParametresRoute: typeof AppProfilParametresRoute
+  AppProfilParrainageRoute: typeof AppProfilParrainageRoute
+  AppProfilPremiumRoute: typeof AppProfilPremiumRoute
+  AppProfilSecuriteRoute: typeof AppProfilSecuriteRoute
+  AppProfilIndexRoute: typeof AppProfilIndexRoute
+}
+
+const AppProfilRouteChildren: AppProfilRouteChildren = {
+  AppProfilParametresRoute: AppProfilParametresRoute,
+  AppProfilParrainageRoute: AppProfilParrainageRoute,
+  AppProfilPremiumRoute: AppProfilPremiumRoute,
+  AppProfilSecuriteRoute: AppProfilSecuriteRoute,
+  AppProfilIndexRoute: AppProfilIndexRoute,
+}
+
+const AppProfilRouteWithChildren = AppProfilRoute._addFileChildren(
+  AppProfilRouteChildren,
+)
+
 interface AppRouteChildren {
   AppAideRoute: typeof AppAideRoute
-  AppMiniappsRoute: typeof AppMiniappsRoute
   AppNotificationsRoute: typeof AppNotificationsRoute
-  AppProfilRoute: typeof AppProfilRoute
+  AppProfilRoute: typeof AppProfilRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppCampagneIdRoute: typeof AppCampagneIdRoute
   AppCampagneNouvelleRoute: typeof AppCampagneNouvelleRoute
-  AppGereIdRoute: typeof AppGereIdRoute
-  AppGereAjouterRoute: typeof AppGereAjouterRoute
   AppWalletHistoriqueRoute: typeof AppWalletHistoriqueRoute
   AppWalletRechargerRoute: typeof AppWalletRechargerRoute
   AppWalletRetirerRoute: typeof AppWalletRetirerRoute
   AppCampagneIndexRoute: typeof AppCampagneIndexRoute
   AppGereIndexRoute: typeof AppGereIndexRoute
   AppWalletIndexRoute: typeof AppWalletIndexRoute
+  AppGereChaineChannelIdRoute: typeof AppGereChaineChannelIdRoute
+  AppGereChaineNouvelleRoute: typeof AppGereChaineNouvelleRoute
+  AppGereMiniappMiniAppIdRoute: typeof AppGereMiniappMiniAppIdRoute
+  AppGereMiniappNouvelleRoute: typeof AppGereMiniappNouvelleRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppAideRoute: AppAideRoute,
-  AppMiniappsRoute: AppMiniappsRoute,
   AppNotificationsRoute: AppNotificationsRoute,
-  AppProfilRoute: AppProfilRoute,
+  AppProfilRoute: AppProfilRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppCampagneIdRoute: AppCampagneIdRoute,
   AppCampagneNouvelleRoute: AppCampagneNouvelleRoute,
-  AppGereIdRoute: AppGereIdRoute,
-  AppGereAjouterRoute: AppGereAjouterRoute,
   AppWalletHistoriqueRoute: AppWalletHistoriqueRoute,
   AppWalletRechargerRoute: AppWalletRechargerRoute,
   AppWalletRetirerRoute: AppWalletRetirerRoute,
   AppCampagneIndexRoute: AppCampagneIndexRoute,
   AppGereIndexRoute: AppGereIndexRoute,
   AppWalletIndexRoute: AppWalletIndexRoute,
+  AppGereChaineChannelIdRoute: AppGereChaineChannelIdRoute,
+  AppGereChaineNouvelleRoute: AppGereChaineNouvelleRoute,
+  AppGereMiniappMiniAppIdRoute: AppGereMiniappMiniAppIdRoute,
+  AppGereMiniappNouvelleRoute: AppGereMiniappNouvelleRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

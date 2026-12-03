@@ -72,16 +72,18 @@ function AppShell() {
   const suspended = activeMode === "publisher" && (channels.data ?? []).some((c) => c.status === "suspended");
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="ambient-page min-h-screen bg-background text-foreground">
       <Sidebar onWrongMode={wrongMode} />
       <div className="lg:pl-60">
-        <TopBar onSwitch={() => setSheet({ open: true })} />
-        <div className="space-y-2 px-4 lg:px-8">
+        <div className="glass sticky top-0 z-30 border-b border-border/70">
+          <TopBar onSwitch={() => setSheet({ open: true })} />
+        </div>
+        <div className="mx-auto max-w-[1440px] space-y-2 px-4 pt-3 lg:px-8">
           {!online && <Banner text="Tu es hors ligne." critical />}
           {lowBalance && !dismissed.includes("low") && <Banner text="Ton solde est bas." action={{ label: "Recharger", to: "/app/wallet/recharger" }} onClose={() => setDismissed([...dismissed, "low"])} />}
           {suspended && !dismissed.includes("chan") && <Banner text="Une de tes chaînes ne reçoit plus d'annonces." action={{ label: "Voir", to: "/app/gere" }} onClose={() => setDismissed([...dismissed, "chan"])} />}
         </div>
-        <main className="px-4 pt-4 pb-32 lg:px-8 lg:pb-12"><Outlet /></main>
+        <main className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-32 lg:px-8 lg:pb-12"><Outlet /></main>
       </div>
       <BottomNav onWrongMode={wrongMode} />
       <AssistanceButton />
