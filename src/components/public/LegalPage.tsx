@@ -7,7 +7,7 @@ const SECTIONS = {
     title: "Conditions d'utilisation",
     note: "Texte provisoire, en attente de validation juridique.",
     items: [
-      ["Le service", "AdsKinz met en relation des annonceurs avec des chaînes et Mini Apps Telegram. Les annonceurs financent leurs campagnes ; les éditeurs touchent 55 % de chaque dépense publicitaire."],
+      ["Le service", "AdsKinz met en relation des annonceurs avec des chaînes et Mini Apps Telegram. Les annonceurs financent leurs campagnes ; les éditeurs perçoivent des gains selon l'activité publicitaire de leurs supports."],
       ["Compte et rôles", "Un seul compte permet d'être annonceur et éditeur, avec un portefeuille unique. Tu peux changer de mode à tout moment sans perdre ton solde ni tes données."],
       ["Campagnes", "Le contenu publicitaire doit être licite et conforme aux règles de Telegram. Les budgets de campagne sont isolés : une campagne ne dépense jamais plus que son budget. À l'arrêt définitif, le reste du budget est remboursé."],
       ["Chaînes et Mini Apps", "Une chaîne doit compter au moins 500 abonnés et ajouter @adskinzbot comme administrateur. La diffusion démarre après validation et une période de confiance de 72 heures."],

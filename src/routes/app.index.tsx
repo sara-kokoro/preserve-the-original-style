@@ -56,7 +56,7 @@ function Home() {
           </div>
           <div className={`${card} flex flex-col justify-between`}>
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-magenta/10 text-magenta"><Sparkles className="h-5 w-5" /></span>
-            <div className="mt-5"><p className="text-[11px] uppercase tracking-wider text-subtle">{adv ? "Format" : "Part éditeur"}</p><p className="mt-1 font-display text-[20px] font-bold">{adv ? "Post + App" : "55 %"}</p><p className="mt-1 text-[11px] text-subtle">{adv ? "une seule campagne" : "sur chaque vue"}</p></div>
+            <div className="mt-5"><p className="text-[11px] uppercase tracking-wider text-subtle">{adv ? "Format" : "Versements"}</p><p className="mt-1 font-display text-[20px] font-bold">{adv ? "Post + App" : "FCFA + USDT"}</p><p className="mt-1 text-[11px] text-subtle">{adv ? "une seule campagne" : "depuis ton Wallet"}</p></div>
           </div>
         </div>
       </div>
